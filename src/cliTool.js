@@ -1,18 +1,27 @@
-const os = require('os');
-
-function mostrarInformacion() {
-  console.clear();
-
-  console.log('🖥️  Monitor de Sistema');
-  console.log('========================');
-  console.log(`Sistema: ${os.platform()} (${os.arch()})`);
-  console.log(`CPU: ${os.cpus()[0].model}`);
-  console.log(`Cores: ${os.cpus().length}`);
-  console.log(`Memoria Libre: ${(os.freemem() / (1024 * 1024)).toFixed(2)} MB`);
-  console.log(`Memoria Total: ${(os.totalmem() / (1024 * 1024)).toFixed(2)} MB`);
-  console.log(`Uptime: ${(os.uptime() / 60).toFixed(2)} minutos`);
-  console.log(`Usuario: ${os.userInfo().username}`);
-  console.log('========================\n');
+function iniciarCLI() {
+  console.log('Bienvenido a la CLI de ejemplo');
+  console.log('Comandos disponibles: hola, tiempo, salir');
+  process.stdin.setEncoding('utf-8');
+  process.stdout.write('Ingresa un nuevo comando: ');
+  process.stdin.on('data', (data) => {
+    const comando = data.trim().toLowerCase();
+    switch (comando) {
+      case 'hola':
+        console.log('¡Hola! ¿Cómo estás?');
+        break;
+      case 'tiempo':
+        console.log(`Tiempo activo: ${process.uptime().toFixed(2)} segundos`);
+        break;
+      case 'salir':
+        console.log('Saliendo...');
+        process.exit(0);
+        break;
+      default:
+        console.log('Comando no reconocido');
+    }
+    process.stdout.write('Ingresa un nuevo comando: ');
+  });
 }
-
-mostrarInformacion();
+module.exports = {
+  iniciarCLI,
+};
